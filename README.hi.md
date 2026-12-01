@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sop-sync-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-sop-sync-check-hero-en-light.webp" width="100%" alt="dsh-sop-sync-check: बाईं ओर नाम और मूल्य-पंक्तियाँ; दाईं ओर कार्य-निर्देश रजिस्टर की पंक्ति 1 — OP20, WI-2026-018, PFMEA उद्धृत V1 बनाम वर्तमान V2, नियंत्रण योजना उद्धृत और वर्तमान V2; नीचे SS-003 निष्कर्ष और skipped[] गिनती, निर्णय समीक्षक के पास">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-en-light.webp" width="100%" alt="dsh-sop-sync-check: बाईं ओर नाम और मूल्य-पंक्तियाँ; दाईं ओर कार्य-निर्देश रजिस्टर की पंक्ति 1 — OP20, WI-2026-018, PFMEA उद्धृत V1 बनाम वर्तमान V2, नियंत्रण योजना उद्धृत और वर्तमान V2; नीचे SS-003 निष्कर्ष और skipped[] गिनती, निर्णय समीक्षक के पास">
 </picture>
 
 # dsh-sop-sync-check
@@ -48,11 +48,11 @@ dsh plugin --profile <name> add dsh-sop-sync-check
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sop-sync-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-sop-sync-check-flow-v5-light.svg" width="100%" alt="dsh-sop-sync-check संरचना: रजिस्टर की एक पंक्ति और उसके PFMEA व नियंत्रण-योजना संदर्भ, PFMEA उद्धृत V1 बनाम वर्तमान V2 और नियंत्रण योजना V2; सात नियम तीन समूहों में; SS-003 issues[] में और SS-004 skipped[] में; केवल शाब्दिक अंतर, कोई निर्णय नहीं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-flow-v5-light.svg" width="100%" alt="dsh-sop-sync-check संरचना: रजिस्टर की एक पंक्ति और उसके PFMEA व नियंत्रण-योजना संदर्भ, PFMEA उद्धृत V1 बनाम वर्तमान V2 और नियंत्रण योजना V2; सात नियम तीन समूहों में; SS-003 issues[] में और SS-004 skipped[] में; केवल शाब्दिक अंतर, कोई निर्णय नहीं">
 </picture>
 
-![dsh-sop-sync-check का असली टर्मिनल रन](docs/assets/dsh-sop-sync-check-demo.gif)
+![dsh-sop-sync-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

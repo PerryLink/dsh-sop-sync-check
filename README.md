@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sop-sync-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-sop-sync-check-hero-zh-light.webp" width="100%" alt="dsh-sop-sync-check 配图：左列是插件名与价值句；右侧是一份作业规程台账的第 1 行——工序 OP20、规程编号 WI-2026-018，PFMEA 引用 V1 而文件现行 V2，控制计划引用与现行同为 V2；下方是 SS-003 差异与 skipped[] 计数，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-zh-light.webp" width="100%" alt="dsh-sop-sync-check 配图：左列是插件名与价值句；右侧是一份作业规程台账的第 1 行——工序 OP20、规程编号 WI-2026-018，PFMEA 引用 V1 而文件现行 V2，控制计划引用与现行同为 V2；下方是 SS-003 差异与 skipped[] 计数，结论留给审核人">
 </picture>
 
 # dsh-sop-sync-check
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-sop-sync-check
 
 ## 它是什么
 
-![dsh-sop-sync-check 真实终端运行](docs/assets/dsh-sop-sync-check-demo.gif)
+![dsh-sop-sync-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -54,8 +54,8 @@ dsh plugin --profile <name> add dsh-sop-sync-check
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sop-sync-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-sop-sync-check-flow-v5-light.svg" width="100%" alt="dsh-sop-sync-check 结构图：上方是作业规程台账的一行与其 PFMEA／控制计划两处引用，PFMEA 引用 V1 与现行 V2 不同、控制计划 V2 同版；中间七条规则按「是否写得全 / 版本是否同版 / 行内是否自洽」三组挂在规则库上；下方 SS-003 差异进入 issues[]，SS-004 因无参数行进入 skipped[]；只列字面差异，不作结论">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-flow-v5-light.svg" width="100%" alt="dsh-sop-sync-check 结构图：上方是作业规程台账的一行与其 PFMEA／控制计划两处引用，PFMEA 引用 V1 与现行 V2 不同、控制计划 V2 同版；中间七条规则按「是否写得全 / 版本是否同版 / 行内是否自洽」三组挂在规则库上；下方 SS-003 差异进入 issues[]，SS-004 因无参数行进入 skipped[]；只列字面差异，不作结论">
 </picture>
 
 ## 三步上手

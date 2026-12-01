@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sop-sync-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-sop-sync-check-hero-en-light.webp" width="100%" alt="dsh-sop-sync-check: à esquerda o nome e as frases de valor; à direita, a linha 1 de um registro de instruções de trabalho — OP20, procedimento WI-2026-018, PFMEA citado em V1 face à versão vigente V2, plano de controlo citado e vigente em V2; abaixo, o achado SS-003 e a contagem de skipped[], com o veredicto entregue ao revisor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-en-light.webp" width="100%" alt="dsh-sop-sync-check: à esquerda o nome e as frases de valor; à direita, a linha 1 de um registro de instruções de trabalho — OP20, procedimento WI-2026-018, PFMEA citado em V1 face à versão vigente V2, plano de controlo citado e vigente em V2; abaixo, o achado SS-003 e a contagem de skipped[], com o veredicto entregue ao revisor">
 </picture>
 
 # dsh-sop-sync-check
@@ -48,11 +48,11 @@ material (JSON / YAML) ──▶ sop_sync_check ──▶ rules/sop-sync-check.y
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-sop-sync-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-sop-sync-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-sop-sync-check: uma linha do registro face às referências PFMEA e plano de controlo, com o PFMEA citado em V1 face ao vigente V2 e o plano de controlo em V2; as sete regras agrupadas por integridade, coincidência de versão e coerência interna; SS-003 sai para issues[] e SS-004 para skipped[]; apenas diferenças literais, sem veredicto">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-sop-sync-check: uma linha do registro face às referências PFMEA e plano de controlo, com o PFMEA citado em V1 face ao vigente V2 e o plano de controlo em V2; as sete regras agrupadas por integridade, coincidência de versão e coerência interna; SS-003 sai para issues[] e SS-004 para skipped[]; apenas diferenças literais, sem veredicto">
 </picture>
 
-![dsh-sop-sync-check: execução real de terminal](docs/assets/dsh-sop-sync-check-demo.gif)
+![dsh-sop-sync-check: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 
