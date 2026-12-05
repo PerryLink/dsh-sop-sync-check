@@ -7,13 +7,13 @@
 
 # dsh-sop-sync-check
 
-Current version `0.2.12`.
+Current version `0.2.13`.
 
 **Line up a works-instruction register with the PFMEA and control plan it cites — and get told which row, which column, and what differs.**
 
 A reconciliation checker for process, quality, and document-control work: hand it one works-instruction register, and it compares it mechanically against a versioned rule pack, returning a list of differences you can point at row by row. It never edits the original, and it never rules on compliance.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
