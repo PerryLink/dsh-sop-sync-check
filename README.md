@@ -7,13 +7,13 @@
 
 # dsh-sop-sync-check
 
-当前版本 `0.2.13`。
+当前版本 `0.2.14`。
 
 **把作业规程台账与它引用的 PFMEA、控制计划对齐——逐行告诉你哪一行、哪一栏、差什么。**
 
 面向工艺、质量与文件管理的核对工具：交一份作业规程台账，按版本化的规则库做机械比对，输出可逐条指认的差异清单；不改原件，不判合规。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
