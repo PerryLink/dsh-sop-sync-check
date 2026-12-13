@@ -12,5 +12,44 @@
     "alt": "Animated dsh-sop-sync-check terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-sop-sync-check real tool-result card: the sop_sync_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine check report (2 warn differences: SS-001 lacks `sopNo`, SS-003's PFMEA reference has no determinable version; one further check is recorded as not executed)",
+    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>sop_sync_check</code> tool result — the input is the repo's own bundled sample <code>samples/quickstart/input/SS-001-unsafe.json</code> and the output is the tool's genuine check report (2 warn differences: SS-001 lacks `sopNo`, SS-003's PFMEA reference has no determinable version; one further check is recorded as not executed). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "real": true,
+    "input_constructed": false,
+    "input": "samples/quickstart/input/SS-001-unsafe.json",
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:40:17.163Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/toolview-sop-sync-check-20261213/session.v4.jsonl",
+    "session_id": "toolview-sop-sync-check-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/scripts/capture-real.mjs <token-url-file> toolview-sop-sync-check-20261213 sop_sync_check 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/shots/dsh-sop-sync-check-tool-card-2026-12-13.png 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/facts/facts-dsh-sop-sync-check.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"sop_sync_check\"]",
+      "card_state_ok": "[data-tool=\"sop_sync_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"sop_sync_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"sop_sync_check\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"sop_sync_check\"",
+      "card innerText contains \"samples/quickstart/input/SS-001-unsafe.json\"",
+      "card innerText contains \"# dsh-sop-sync-check 检查结果\"",
+      "card innerText contains \"统计：错误 0 · 提示 2 · 参考 0\"",
+      "card innerText contains \"## 差异明细\"",
+      "card innerText contains \"### warn（2 条）\"",
+      "card innerText contains \"`SS-001` [第1行 · 字段 sopNo]\"",
+      "card innerText contains \"`SS-003` [第1行 · 字段 pfmeaRef]\"",
+      "card innerText contains \"## 未执行的检查\"",
+      "session fixture carries 1 tool/result text(s) byte-identical to tool.output.render()",
+      "0 page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "2d64834877c0a6239b7484289838743501f11b874ccfda9b42b479569f6315e4",
+    "image_bytes": 117161
   }
 ]

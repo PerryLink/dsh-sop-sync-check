@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-en-light.webp" width="100%" alt="dsh-sop-sync-check: बाईं ओर नाम और मूल्य-पंक्तियाँ; दाईं ओर कार्य-निर्देश रजिस्टर की पंक्ति 1 — OP20, WI-2026-018, PFMEA उद्धृत V1 बनाम वर्तमान V2, नियंत्रण योजना उद्धृत और वर्तमान V2; नीचे SS-003 निष्कर्ष और skipped[] गिनती, निर्णय समीक्षक के पास">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png" width="100%" alt="dsh-sop-sync-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में sop_sync_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और जाँच रिपोर्ट (2 warn अंतर: SS-001 में sopNo अनुपस्थित, SS-003 का PFMEA संदर्भ ऐसा है जिसका संस्करण तय नहीं हो सकता; साथ में 1 जाँच अ-निष्पादित दर्ज)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>sop_sync_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट रेपो में शामिल नमूना <code>samples/quickstart/input/SS-001-unsafe.json</code> है और आउटपुट जाँच रिपोर्ट (2 warn अंतर: SS-001 में sopNo अनुपस्थित, SS-003 का PFMEA संदर्भ ऐसा है जिसका संस्करण तय नहीं हो सकता; साथ में 1 जाँच अ-निष्पादित दर्ज)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-sop-sync-check
 
@@ -322,7 +321,7 @@ pnpm run check:readmes                               # पाँच-भाषा
 
 आइटम 5 `../_shared` का साझा किट `src/shared/` में कॉपी करता है; हर साझा बदलाव के बाद इसे दोबारा चलाएँ।
 
-प्लगइन **डेटा-चालित** है: `src/model.ts` तालिका का आकार और कॉलम उपनाम घोषित करता है, `src/shared/` पाठक और जाँच इंजन देता है, और नियम-पैक हर जाँच घोषित करता है। README की तस्वीरें [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनती हैं — hero बैनर Pillow से और flow-v5 संरचना-चित्र हाथ से लिखे SVG से — और दोबारा चलाई जा सकती हैं।
+प्लगइन **डेटा-चालित** है: `src/model.ts` तालिका का आकार और कॉलम उपनाम घोषित करता है, `src/shared/` पाठक और जाँच इंजन देता है, और नियम-पैक हर जाँच घोषित करता है। README का hero अब **वास्तविक टूल-परिणाम कार्ड स्क्रीनशॉट** है, `docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png`: `sop_sync_check` रेपो में शामिल नमूने `samples/quickstart/input/SS-001-unsafe.json` पर वास्तव में चलाया गया (`tool.execute()` + `tool.output.render()` का स्थानीय निष्पादन, `samples/quickstart/run.mjs` वाला ही निर्माण-पथ); इसका आउटपुट `make-session.mjs` से होस्ट-सत्यापित v4 सत्र fixture बना, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। संरचना आरेख अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनता है (हाथ से लिखा SVG, हल्का/गहरा, दोबारा चलाया जा सकता है); पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `sop`, `sync`
 

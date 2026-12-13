@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-zh-light.webp" width="100%" alt="dsh-sop-sync-check 配图：左列是插件名与价值句；右侧是一份作业规程台账的第 1 行——工序 OP20、规程编号 WI-2026-018，PFMEA 引用 V1 而文件现行 V2，控制计划引用与现行同为 V2；下方是 SS-003 差异与 skipped[] 计数，结论留给审核人">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png" width="100%" alt="dsh-sop-sync-check 真实工具结果卡片：DeepSeek Harness Web UI 中 sop_sync_check 工具调用展开后的输入参数与工具真实返回的核对报告（2 条 warn 差异：SS-001 缺 sopNo，SS-003 引用的 PFMEA 无法确定版本；另有 1 项检查记入未执行）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>sop_sync_check</code> 工具结果的真实渲染——输入为仓自带样例 <code>samples/quickstart/input/SS-001-unsafe.json</code>，输出是工具真实返回的核对报告（2 条 warn 差异：SS-001 缺 sopNo，SS-003 引用的 PFMEA 无法确定版本；另有 1 项检查记入未执行）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-sop-sync-check
 
-当前版本 `0.2.17`。
+当前版本 `0.2.18`。
 
 **把作业规程台账与它引用的 PFMEA、控制计划对齐——逐行告诉你哪一行、哪一栏、差什么。**
 
@@ -324,7 +323,7 @@ pnpm run check:readmes                               # 五语 README 一致性
 
 第 5 项把 `../_shared` 的共享件同步进 `src/shared/`；每次改动共享件后都要重跑。
 
-插件是**数据驱动**的：`src/model.ts` 声明表格形状与列别名，`src/shared/` 提供读取器与检查引擎，规则库声明每一条检查。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画，flow-v5 结构图用手写 SVG 画——可重复执行。
+插件是**数据驱动**的：`src/model.ts` 声明表格形状与列别名，`src/shared/` 提供读取器与检查引擎，规则库声明每一条检查。README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png`：`sop_sync_check` 在仓自带样例 `samples/quickstart/input/SS-001-unsafe.json` 上真实运行（本地执行 `tool.execute()` 与 `tool.output.render()`，与 `samples/quickstart/run.mjs` 同一条构造路径），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，深浅双版，可重复执行）；旧的 hero 横幅、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `sop`, `sync`
 

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-hero-en-light.webp" width="100%" alt="dsh-sop-sync-check: à esquerda o nome e as frases de valor; à direita, a linha 1 de um registro de instruções de trabalho — OP20, procedimento WI-2026-018, PFMEA citado em V1 face à versão vigente V2, plano de controlo citado e vigente em V2; abaixo, o achado SS-003 e a contagem de skipped[], com o veredicto entregue ao revisor">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-sop-sync-check: a chamada sop_sync_check expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de verificação (2 diferenças warn: SS-001 sem sopNo, a referência PFMEA de SS-003 sem versão determinável; além disso 1 verificação registada como não executada)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>sop_sync_check</code> — a entrada é a amostra incluída no repositório <code>samples/quickstart/input/SS-001-unsafe.json</code> e a saída é o relatório de verificação (2 diferenças warn: SS-001 sem sopNo, a referência PFMEA de SS-003 sem versão determinável; além disso 1 verificação registada como não executada). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-sop-sync-check
 
@@ -322,7 +321,7 @@ pnpm run check:readmes                               # consistência dos README 
 
 O item 5 copia o kit compartilhado de `../_shared` para `src/shared/`; execute-o de novo após cada mudança compartilhada.
 
-O plugin é **orientado por dados**: `src/model.ts` declara a forma da tabela e os aliases de coluna, `src/shared/` fornece o leitor e o motor de verificação, e o pacote de regras declara cada verificação. As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — o banner hero com Pillow e o diagrama de estrutura flow-v5 como SVG escrito à mão — e podem ser executadas de novo.
+O plugin é **orientado por dados**: `src/model.ts` declara a forma da tabela e os aliases de coluna, `src/shared/` fornece o leitor e o motor de verificação, e o pacote de regras declara cada verificação. O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png`: `sop_sync_check` foi executada de verdade sobre a amostra incluída no repositório `samples/quickstart/input/SS-001-unsafe.json` (execução local de `tool.execute()` + `tool.output.render()`, o mesmo caminho de construção de `samples/quickstart/run.mjs`); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). O diagrama de estrutura continua a ser gerado por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito à mão, claro e escuro, pode ser executado de novo); os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `deepseek`, `cordis`, `sop`, `sync`
 

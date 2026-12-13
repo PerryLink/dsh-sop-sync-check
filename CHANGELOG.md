@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.18] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `sop_sync_check` output. The session runs the tool for real on the repo's own `samples/quickstart/input/SS-001-unsafe.json` (2 warn differences: SS-001 lacks `sopNo`, SS-003's PFMEA reference has no determinable version; 1 check recorded as not executed), the same construction path as `samples/quickstart/run.mjs`. `capture.json` / `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version line synced to 0.2.18; new PNG added to `package.json` `files[]`. Generated banner/flow/demo images stay in `docs/assets/` as illustrative mockups. No code/API change.
+
 ## [0.2.17] - 2026-12-13
 
 ### Changed

@@ -16,5 +16,55 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": false,
+      "input": "samples/quickstart/input/SS-001-unsafe.json",
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:40:17.163Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-sop-sync-check-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/toolview-sop-sync-check-20261213/session.v4.jsonl",
+      "tool": "sop_sync_check",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/spec-dsh-sop-sync-check.json",
+      "session_builder": "make-session.mjs (validated through the shipped v4 reader restoreReleasedV4Artifact) then build-sessions.mjs into an isolated DSH_HOME",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/scripts/capture-real.mjs <token-url-file> toolview-sop-sync-check-20261213 sop_sync_check 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/shots/dsh-sop-sync-check-tool-card-2026-12-13.png 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/facts/facts-dsh-sop-sync-check.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"sop_sync_check\"]",
+        "card_state_ok": "[data-tool=\"sop_sync_check\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"sop_sync_check\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "locator([data-tool=\"sop_sync_check\"]) count == 1",
+        "card data-state == \"ok\"",
+        "card innerText contains \"sop_sync_check\"",
+        "card innerText contains \"samples/quickstart/input/SS-001-unsafe.json\"",
+        "card innerText contains \"# dsh-sop-sync-check 检查结果\"",
+        "card innerText contains \"统计：错误 0 · 提示 2 · 参考 0\"",
+        "card innerText contains \"## 差异明细\"",
+        "card innerText contains \"### warn（2 条）\"",
+        "card innerText contains \"`SS-001` [第1行 · 字段 sopNo]\"",
+        "card innerText contains \"`SS-003` [第1行 · 字段 pfmeaRef]\"",
+        "card innerText contains \"## 未执行的检查\"",
+        "session fixture carries 1 tool/result text(s) byte-identical to tool.output.render()",
+        "0 page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "2d64834877c0a6239b7484289838743501f11b874ccfda9b42b479569f6315e4",
+      "image_bytes": 117161,
+      "session_fixture_sha256": "877baeb4a34f9241098ce5a7c515c80e6adfc84518391d456ea5121cb55845ef",
+      "spec_sha256": "34885ad056e7c92c30973a96c16851ff6e107f88596f00a0caac106b8c8feb2f",
+      "alt": "dsh-sop-sync-check real tool-result card: the sop_sync_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine check report (2 warn differences: SS-001 lacks `sopNo`, SS-003's PFMEA reference has no determinable version; one further check is recorded as not executed)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>sop_sync_check</code> tool result — the input is the repo's own bundled sample <code>samples/quickstart/input/SS-001-unsafe.json</code> and the output is the tool's genuine check report (2 warn differences: SS-001 lacks `sopNo`, SS-003's PFMEA reference has no determinable version; one further check is recorded as not executed). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png"
 }
