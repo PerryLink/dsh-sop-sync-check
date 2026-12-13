@@ -1,15 +1,15 @@
 // Five-language README sync gate: every README must carry the same number of
 // `## ` sections as the English source, state the published install command,
 // and contain every configuration-table key. Section headings may be
-// translated; the English file (README.en.md) is the source of truth.
+// translated; the English file (README-en.md) is the source of truth.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-// Dotted naming: README.md is Simplified Chinese, README.en.md is the English
+// Dotted naming: README.md is Simplified Chinese, README-en.md is the English
 // source. The dashed `README-*.md` files no longer exist.
-const FILES = ['README.en.md', 'README.md', 'README.es.md', 'README.pt.md', 'README.hi.md']
+const FILES = ['README-en.md', 'README.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-sop-sync-check'
 
 const failures = []
