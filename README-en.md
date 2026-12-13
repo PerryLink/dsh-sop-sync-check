@@ -7,7 +7,7 @@
 
 # dsh-sop-sync-check
 
-Current version `0.2.16`.
+Current version `0.2.17`.
 
 **Line up a works-instruction register with the PFMEA and control plan it cites — and get told which row, which column, and what differs.**
 
@@ -129,9 +129,9 @@ The rule pack is data: `rules/sop-sync-check.yaml` declares every check, so repl
 
 ### Examples
 
-![dsh-sop-sync-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-demo.gif)
+![dsh-sop-sync-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 The output below is this plugin's real output on its own `SS-003` fixture, not an illustration. The rule pack does not fabricate citations, so every finding also names the clause it applied and states that the clause text was not obtained this round.
 

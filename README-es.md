@@ -52,9 +52,9 @@ material (JSON / YAML) ──▶ sop_sync_check ──▶ rules/sop-sync-check.y
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-sop-sync-check: una fila del registro frente a sus referencias PFMEA y plan de control, con el PFMEA citado en V1 frente al vigente V2 y el plan de control en V2; las siete reglas agrupadas por integridad, coincidencia de versión y coherencia interna; SS-003 sale a issues[] y SS-004 a skipped[]; solo diferencias literales, sin veredicto">
 </picture>
 
-![dsh-sop-sync-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-demo.gif)
+![dsh-sop-sync-check: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-sop-sync-check/main/docs/assets/dsh-sop-sync-check-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 
