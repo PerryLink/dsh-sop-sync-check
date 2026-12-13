@@ -6,6 +6,8 @@
 
 # dsh-sop-sync-check
 
+Versão atual `0.2.18`.
+
 **Alinhe o registro de instruções de trabalho com o PFMEA e o plano de controlo que ele cita — e saiba qual linha, qual coluna e o que difere.**
 
 Uma ferramenta de conciliação para processo, qualidade e controlo documental: entregue um registro de instruções de trabalho e ela o compara mecanicamente com um pacote de regras versionado, devolvendo uma lista de diferenças apontáveis linha a linha. Não altera o original nem decide conformidade.
