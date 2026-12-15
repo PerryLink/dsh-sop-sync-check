@@ -17,7 +17,7 @@ Una herramienta de conciliación para proceso, calidad y control documental: ent
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-sop-sync-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-sop-sync-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-sop-sync-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-sop-sync-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -39,7 +39,7 @@ dsh plugin --profile <name> add dsh-sop-sync-check
 
 ## Qué es
 
-`dsh-sop-sync-check` lee un registro de instrucciones de trabajo —la cabecera de producto más una fila por operación— y comprueba la coherencia mecánica de ese registro con el PFMEA y el plan de control que cita: que cada fila de operación lleve número de procedimiento, que se cite el PFMEA o el plan de control, que la revisión citada en la fila coincida con la revisión que el registro da como vigente, que un parámetro declarado lleve tolerancia, que no se repita ningún número de operación, que la cabecera identifique el producto y que la fecha de revisión se pueda analizar y no sea posterior a la fecha de comprobación. No juzga si los parámetros de proceso son correctos, si el plan de control cubre todos los modos de fallo ni si el análisis PFMEA es adecuado; una comprobación que no puede ejecutarse se lista en `skipped` en lugar de pasar en silencio.
+`dsh-sop-sync-check` lee un registro de instrucciones de trabajo —la cabecera de producto más una fila por operación— y comprueba la coherencia mecánica de ese registro con el PFMEA y el plan de control que cita: que cada fila de operación lleve número de procedimiento, que se cite el PFMEA o el plan de control, que la revisión citada en la fila coincida con la revisión que el registro da como vigente, que un parámetro declarado lleve tolerancia, que no se repita ningún número de operación dentro del mismo procedimiento, que la cabecera identifique el producto y que la fecha de revisión se pueda analizar y no sea posterior a la fecha de comprobación. No juzga si los parámetros de proceso son correctos, si el plan de control cubre todos los modos de fallo ni si el análisis PFMEA es adecuado; una comprobación que no puede ejecutarse se lista en `skipped` en lugar de pasar en silencio.
 
 Está pensado para personal de proceso, calidad y control documental que no debería tocar una línea de comandos: se entrega el material de origen de la comprobación —una tabla, un registro o un documento— y el original nunca se modifica. Excel puede convertirse antes a JSON/YAML, en el chat si la plataforma lo admite.
 
@@ -112,7 +112,7 @@ El paquete de reglas es dato: `rules/sop-sync-check.yaml` declara cada comprobac
 | `SS-002` | el procedimiento cita su PFMEA o plan de control | warn | principio |
 | `SS-003` | la revisión citada coincide con la revisión vigente del documento | warn | principio |
 | `SS-004` | un parámetro declarado lleva tolerancia | warn | principio |
-| `SS-005` | los números de operación son únicos | warn | principio |
+| `SS-005` | los números de operación son únicos dentro del mismo procedimiento | warn | principio |
 | `SS-006` | el registro nombra su producto | warn | principio |
 | `SS-007` | la fecha de revisión se analiza y no está en el futuro | warn | principio |
 
@@ -169,7 +169,7 @@ Regla por regla:
 | Nadie anotó a qué PFMEA o a qué plan de control pertenece esta instrucción de trabajo. | `SS-002` exige que se rellene en cada fila al menos una de las columnas de referencia al PFMEA y al plan de control. Solo comprueba que se cite al menos una, no que la referencia sea acertada ni que su revisión sea la vigente; esa comparación es `SS-003`. |
 | El procedimiento sigue citando la revisión anterior del PFMEA. ¿Se detecta? | Sí. `SS-003` toma la revisión de una columna propia o de un marcador de versión al final del texto de la referencia (`PFMEA-2026-003 V2`); el marcador necesita una señal explícita como `V`, `VER`, `REV` o una palabra de versión/revisión, de modo que los dígitos finales de un número de documento nunca se tomen por una revisión. Informa de la referencia cuyo texto de versión difiere de la revisión vigente del documento, y solo compara cadenas de versión: no decide a qué revisión debería apuntar la referencia. Cuando no hay ni columna de revisión ni cadena legible, se informa a sí misma en `skipped`. |
 | La columna de parámetros está rellena, pero la de tolerancia está vacía. | `SS-004` informa de esa fila, pero solo cuando la columna de parámetros está rellena, así que una operación que realmente no lleva parámetro no se señala. Comprueba que la columna de tolerancia esté rellena, no que el parámetro y su tolerancia sean razonables. |
-| El mismo número de operación aparece en dos filas. | `SS-005` informa del número de operación repetido y nombra la primera fila en que apareció; en la comparación se ignoran los espacios. La repetición suele significar un registro duplicado o un número mal copiado: qué fila es la correcta sigue siendo decisión humana. Sin columna de número de operación, la regla informa de que no aplica en lugar de pasar. |
+| El mismo número de operación aparece en dos filas para el mismo procedimiento. | `SS-005` compara el número de operación junto con el número de procedimiento y nombra la primera fila en que apareció; en la comparación se ignoran los espacios. El mismo número de operación en procedimientos distintos no se informa. La repetición suele significar un registro duplicado o un número mal copiado: qué fila es la correcta sigue siendo decisión humana. Sin columna de número de operación, la regla informa de que no aplica en lugar de pasar. |
 | Una fecha de revisión figura como `2026/3/8` y otra fila lleva la del mes que viene. | `SS-007` informa de una fecha de revisión que no puede analizar y de una fecha posterior a la fecha de comprobación. Comprueba que la fecha se analice y no caiga después de la fecha de comprobación; no juzga si la revisión se hizo a tiempo. |
 
 ## Configuración
@@ -285,7 +285,7 @@ Los límites verificados y las conclusiones deliberadamente **no** afirmadas est
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.3.0` y el host lo aplica desde 0.2.1 |
+| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` y el host lo aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamada al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para un conjunto completo de instrucciones use `ptc` |

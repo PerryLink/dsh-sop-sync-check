@@ -17,7 +17,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-sop-sync-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-sop-sync-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-sop-sync-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-sop-sync-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -39,7 +39,7 @@ dsh plugin --profile <name> add dsh-sop-sync-check
 
 ## What it is
 
-`dsh-sop-sync-check` reads one works-instruction register — the product header plus one row per process — and checks that register's mechanical consistency with the PFMEA and control plan it cites: that each process row carries a procedure number, that the PFMEA or control plan is cited at all, that the revision a row cites matches the revision the register records as the document's current one, that a stated parameter carries a tolerance, that no process number is repeated, that the header names its product, and that the revision date parses and is not later than the check date. It does not judge whether the process parameters are right, whether the control plan covers every failure mode, or whether the PFMEA analysis is adequate; a check that cannot run is listed in `skipped` instead of passing silently.
+`dsh-sop-sync-check` reads one works-instruction register — the product header plus one row per process — and checks that register's mechanical consistency with the PFMEA and control plan it cites: that each process row carries a procedure number, that the PFMEA or control plan is cited at all, that the revision a row cites matches the revision the register records as the document's current one, that a stated parameter carries a tolerance, that no process number is repeated within the same procedure, that the header names its product, and that the revision date parses and is not later than the check date. It does not judge whether the process parameters are right, whether the control plan covers every failure mode, or whether the PFMEA analysis is adequate; a check that cannot run is listed in `skipped` instead of passing silently.
 
 It is built for process, quality, and document-control staff who should not have to touch a command line: give it the source material the check works on — a table, register, or document — and the original is never modified. Excel can be converted to JSON/YAML first, in chat if the platform supports it.
 
@@ -108,7 +108,7 @@ The rule pack is data: `rules/sop-sync-check.yaml` declares every check, so repl
 | `SS-002` | the procedure cites its PFMEA or control plan | warn | principle |
 | `SS-003` | the cited revision matches the document's current revision | warn | principle |
 | `SS-004` | a stated parameter carries a tolerance | warn | principle |
-| `SS-005` | process numbers are unique | warn | principle |
+| `SS-005` | process numbers are unique within the same procedure | warn | principle |
 | `SS-006` | the register names its product | warn | principle |
 | `SS-007` | the revision date parses and is not in the future | warn | principle |
 
@@ -169,7 +169,7 @@ Rule by rule:
 | Nobody wrote down which PFMEA or control plan this works instruction belongs to. | `SS-002` requires at least one of the PFMEA-reference and control-plan-reference columns to be filled on each row. It checks only that at least one is cited — not whether the reference is apt, and not whether the revision it names is the current one; that comparison is `SS-003`. |
 | The procedure still cites the previous PFMEA revision. Will that be caught? | Yes. `SS-003` reads the revision from a dedicated revision column or from a version marker at the tail of the reference text (`PFMEA-2026-003 V2`); the marker needs an explicit cue such as `V`, `VER`, `REV`, or a version/revision word, so the trailing digits of a document number are never mistaken for a revision. It reports the reference whose version string differs from the document's current revision, and it compares version strings only — it does not decide which revision the reference should point to. When neither a revision column nor a readable version string is available it reports itself in `skipped`. |
 | The parameter column is filled but the tolerance column is empty. | `SS-004` reports that row — but only when the parameter column is filled, so a process that genuinely carries no parameter is not flagged. It checks that the tolerance column is filled, not that the parameter and its tolerance are reasonable. |
-| The same process number appears on two rows. | `SS-005` reports the repeated process number and names the first row it saw with that number; whitespace is ignored in the comparison. Repetition usually means a double registration or a mistyped process number — which row is right stays a human decision. With no process-number column at all the rule reports that it does not apply rather than passing. |
+| The same process number appears on two rows for the same procedure. | `SS-005` compares the process number together with the procedure number and names the first row it saw with that combination; whitespace is ignored in the comparison. The same process number in different procedures is not reported. Repetition usually means a double registration or a mistyped process number — which row is right stays a human decision. With no process-number column at all the rule reports that it does not apply rather than passing. |
 | A revision date reads `2026/3/8`, and one row is dated next month. | `SS-007` reports a revision date it cannot parse, and a date later than the check date. It checks that the date parses and does not fall after the check date; it does not judge whether the revision was made promptly. |
 
 ## Configuration
@@ -251,7 +251,7 @@ This rule pack cites no public standard: the verification obtained no verbatim c
 |---|---|---|
 | IATF 16949 / automotive core-tools handbooks | current revision and clause numbers not verified this round | SS-001, SS-002, SS-003, SS-004, SS-005, SS-006, SS-007 |
 
-**Boundary:** this plugin checks a **works-instruction register** for mechanical consistency with its **PFMEA** and **control plan** — that a number is recorded, that the PFMEA and control plan are cited, that the revision a procedure cites matches the document's current revision, that a parameter has a tolerance, that process numbers are unique, that the register names its product, and that revision dates parse. It does **not** judge whether the process parameters are right, whether the control plan covers every failure mode, or whether the PFMEA analysis is adequate. **Those are the process and quality engineers' judgements.**
+**Boundary:** this plugin checks a **works-instruction register** for mechanical consistency with its **PFMEA** and **control plan** — that a number is recorded, that the PFMEA and control plan are cited, that the revision a procedure cites matches the document's current revision, that a parameter has a tolerance, that process numbers are unique within the same procedure, that the register names its product, and that revision dates parse. It does **not** judge whether the process parameters are right, whether the control plan covers every failure mode, or whether the PFMEA analysis is adequate. **Those are the process and quality engineers' judgements.**
 
 > ### ⚠️ Read this before trusting a citation in the report
 >
@@ -285,7 +285,7 @@ The boundaries confirmed during verification, and the conclusions deliberately *
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a full works-instruction set use `ptc` |
