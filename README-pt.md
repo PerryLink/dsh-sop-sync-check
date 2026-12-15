@@ -6,7 +6,7 @@
 
 # dsh-sop-sync-check
 
-Versão atual `0.2.18`.
+Versão atual `0.2.19`.
 
 **Alinhe o registro de instruções de trabalho com o PFMEA e o plano de controlo que ele cita — e saiba qual linha, qual coluna e o que difere.**
 
