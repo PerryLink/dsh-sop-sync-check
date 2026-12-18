@@ -6,13 +6,13 @@
 
 # dsh-sop-sync-check
 
-Versión actual `0.2.19`.
+Versión actual `0.2.20`.
 
 **Alinea el registro de instrucciones de trabajo con el PFMEA y el plan de control que cita, y te dice qué fila, qué columna y qué difiere.**
 
 Una herramienta de conciliación para proceso, calidad y control documental: entrégale un registro de instrucciones de trabajo y lo compara mecánicamente con un paquete de reglas versionado, devolviendo una lista de diferencias señalables fila por fila. No modifica el original ni dictamina cumplimiento.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
