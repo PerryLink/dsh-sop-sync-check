@@ -6,7 +6,7 @@
 
 # dsh-sop-sync-check
 
-Current version `0.2.21`.
+Current version `0.2.22`.
 
 **Line up a works-instruction register with the PFMEA and control plan it cites — and get told which row, which column, and what differs.**
 
