@@ -1,7 +1,7 @@
 {
   "name": "dsh-sop-sync-check",
   "version": "0.2.22",
-  "description": "作业规程与 FMEA／控制计划一致性核对（按编号与版本核对三份文件是否同步，仅提示差异，不作出定性结论）",
+  "description": "核对作业规程台账与所引 PFMEA、控制计划的版本号、工艺参数公差与工序号一致性，按版本化规则库输出可定位的结构化差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,8 +26,8 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
-    "docs/assets/quickstart.png",
-    "docs/assets/dsh-sop-sync-check-tool-card-2026-12-13.png",
+    "docs/*.md",
+    "docs/assets/*",
     "samples",
     "TROUBLESHOOTING.md"
   ],
@@ -67,7 +67,8 @@
     "dsh-plugin",
     "cordis",
     "sop",
-    "sync"
+    "pfmea",
+    "control-plan"
   ],
   "author": {
     "name": "PerryLink"
