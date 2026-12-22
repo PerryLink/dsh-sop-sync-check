@@ -1,6 +1,6 @@
 {
   "name": "dsh-sop-sync-check",
-  "version": "0.2.22",
+  "version": "0.2.23",
   "description": "核对作业规程台账与所引 PFMEA、控制计划的版本号、工艺参数公差与工序号一致性，按版本化规则库输出可定位的结构化差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
