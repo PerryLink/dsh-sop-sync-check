@@ -28,13 +28,22 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 轴1 执�
 dsh plugin --profile <name> add dsh-sop-sync-check
 ```
 
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(自带样例路径：`samples/quickstart/input/SS-001-unsafe.json`，零准备直接可测)*
+
+
 2. 在仓库根目录运行自带的最小样例脚本：
 
 ```bash
 node samples/quickstart/run.mjs --json
 ```
 
-2. 默认样例读取 `samples/quickstart/input/SS-001-unsafe.json`，预期汇总为 `issueCount: 2`（`warn: 2`）、`skippedCount: 1`。
+3. 默认样例读取 `samples/quickstart/input/SS-001-unsafe.json`，预期汇总为 `issueCount: 2`（`warn: 2`）、`skippedCount: 1`。
+
+**首跑对话示例**：*「用 `dsh-sop-sync-check` 核验 `samples/quickstart/input/SS-001-unsafe.json`，检查作业规程与 PFMEA/控制计划的跨文件版本一致性与公差配对。」*
 
 ![快速上手运行效果](docs/assets/quickstart.png)
 

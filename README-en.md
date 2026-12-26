@@ -28,13 +28,22 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Offline lo
 dsh plugin --profile <name> add dsh-sop-sync-check
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/SS-001-unsafe.json`)*
+
+
 2. Run the bundled minimal sample script from the repository root:
 
 ```bash
 node samples/quickstart/run.mjs --json
 ```
 
-2. Using `samples/quickstart/input/SS-001-unsafe.json`, the expected output reports `issueCount: 2` (`warn: 2`) and `skippedCount: 1`.
+3. Using `samples/quickstart/input/SS-001-unsafe.json`, the expected output reports `issueCount: 2` (`warn: 2`) and `skippedCount: 1`.
+
+**First-run chat prompt:** *"Run `dsh-sop-sync-check` on `samples/quickstart/input/SS-001-unsafe.json` to verify SOP vs. PFMEA/Control Plan version sync and tolerance pairings."*
 
 ![Quickstart output](docs/assets/quickstart.png)
 
